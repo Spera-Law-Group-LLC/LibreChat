@@ -165,6 +165,17 @@ export default function MCPConfigDialog({
           isSubmitting={isSubmitting}
         />
 
+        {(serverName === 'workspace-mcp' || serverName === 'workspace-mcp-appscript') && (
+          <a
+            className="underline"
+            href="/google-connections"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {localize('com_ui_google_connections')}
+          </a>
+        )}
+
         {/* Server Initialization Section */}
         <ServerInitializationSection
           serverName={serverName}

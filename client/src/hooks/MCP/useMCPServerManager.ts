@@ -43,7 +43,8 @@ type PollIntervals = Record<string, NodeJS.Timeout | null>;
 export function useMCPServerManager({
   conversationId,
   storageContextKey,
-}: { conversationId?: string | null; storageContextKey?: string } = {}) {
+  selectOnConnect = true,
+}: { conversationId?: string | null; storageContextKey?: string; selectOnConnect?: boolean } = {}) {
   const localize = useLocalize();
   const queryClient = useQueryClient();
   const { showToast } = useToastContext();
@@ -275,7 +276,7 @@ export function useMCPServerManager({
             });
 
             const currentValues = mcpValuesRef.current ?? [];
-            if (!currentValues.includes(serverName)) {
+            if (selectOnConnect && !currentValues.includes(serverName)) {
               setMCPValues([...currentValues, serverName]);
             }
 
@@ -340,7 +341,15 @@ export function useMCPServerManager({
       timeoutId = setTimeout(pollOnce, getPollInterval(0));
       pollIntervalsRef.current[serverName] = timeoutId;
     },
-    [queryClient, serverInitStates, showToast, localize, setMCPValues, cleanupServerState],
+    [
+      queryClient,
+      serverInitStates,
+      showToast,
+      localize,
+      selectOnConnect,
+      setMCPValues,
+      cleanupServerState,
+    ],
   );
 
   const initializeServer = useCallback(
@@ -384,7 +393,7 @@ export function useMCPServerManager({
           });
 
           const currentValues = mcpValues ?? [];
-          if (!currentValues.includes(serverName)) {
+          if (selectOnConnect && !currentValues.includes(serverName)) {
             setMCPValues([...currentValues, serverName]);
           }
 
@@ -408,6 +417,7 @@ export function useMCPServerManager({
       showToast,
       localize,
       mcpValues,
+      selectOnConnect,
       cleanupServerState,
       setMCPValues,
     ],
